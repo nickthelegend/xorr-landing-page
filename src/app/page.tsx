@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
+import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 
 export default function Home() {
@@ -52,7 +53,7 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen bg-black text-[#ebebeb] flex items-center justify-center p-0 md:p-4 overflow-x-hidden selection:bg-lime-accent selection:text-black">
+    <div className="relative min-h-screen bg-[#0c0c0c] text-[#ebebeb] overflow-x-hidden selection:bg-lime-accent selection:text-black">
       
       {/* Decorative Radial Glowing Spheres */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-lime-accent/5 rounded-full blur-[120px] pointer-events-none" />
@@ -60,7 +61,7 @@ export default function Home() {
       <div className="absolute top-1/2 right-10 w-[300px] h-[300px] bg-lime-accent/10 rounded-full blur-[100px] pointer-events-none animate-pulse-slow" />
 
       {/* Floating Shell Container */}
-      <div className="relative w-full max-w-[1600px] bg-[#0c0c0c] md:rounded-[2.5rem] border-t md:border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col min-h-screen">
+      <div className="relative w-full bg-[#0c0c0c] overflow-hidden flex flex-col min-h-screen">
         
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-grid pointer-events-none opacity-80" />
@@ -68,43 +69,7 @@ export default function Home() {
         {/* Grainy Noise Overlay */}
         <div className="absolute inset-0 bg-noise pointer-events-none" />
 
-        <header className="relative w-full z-20 py-6">
-          <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            {/* Logo Mark */}
-            <div className="flex items-center gap-3 group cursor-pointer">
-              <div className="w-10 h-10 rounded-xl bg-lime-accent text-black font-sans font-black text-xl flex items-center justify-center shadow-[0_0_20px_rgba(204,255,0,0.4)] group-hover:scale-105 transition-transform duration-300">
-                X
-              </div>
-              <span className="font-mono text-sm tracking-[0.25em] font-bold text-white uppercase group-hover:text-lime-accent transition-colors duration-300">
-                Xorr
-              </span>
-            </div>
-
-            {/* Pill-shaped navigation bar */}
-            <nav className="glass-pill rounded-full px-6 py-2 flex items-center justify-center gap-6 md:gap-8 backdrop-blur-md shadow-lg">
-              <a href="#features" className="text-sm font-sans text-white/70 hover:text-lime-accent transition-colors duration-300">Features</a>
-              <a href="#methodology" className="text-sm font-sans text-white/70 hover:text-lime-accent transition-colors duration-300">Methodology</a>
-              <a href="#terminal" className="text-sm font-sans text-white/70 hover:text-lime-accent transition-colors duration-300">Terminal</a>
-            </nav>
-
-            {/* Technical System Status and Action button */}
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-2">
-                <div className="relative flex h-2 w-2">
-                  <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-lime-accent opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-lime-accent"></span>
-                </div>
-                <span className="font-mono text-[10px] tracking-[0.2em] text-white/60 uppercase">
-                  LATENCY // {latency}ms
-                </span>
-              </div>
-              
-              <button className="bg-lime-accent text-black px-5 py-2 rounded-full text-xs font-mono font-bold tracking-wider hover:bg-lime-accent/90 hover:scale-105 active:scale-95 transition-all duration-300 shadow-md shadow-lime-accent/20">
-                Launch App
-              </button>
-            </div>
-          </div>
-        </header>
+        <Header />
 
         {/* Hero Section */}
         <section className="relative z-10 pt-16 pb-20">
@@ -146,20 +111,8 @@ export default function Home() {
               </button>
             </div>
 
-            {/* Stats Row */}
-            <div className="grid grid-cols-2 gap-8 md:gap-16 max-w-md mx-auto border-t border-b border-white/10 py-6 mb-16 w-full font-mono">
-              <div className="text-center">
-                <div className="text-2xl md:text-3xl font-extrabold text-lime-accent">12ms</div>
-                <div className="text-[10px] tracking-wider text-white/40 uppercase mt-1">Avg Execution</div>
-              </div>
-              <div className="text-center border-l border-white/10">
-                <div className="text-2xl md:text-3xl font-extrabold text-[#ebebeb]">Built on Sui</div>
-                <div className="text-[10px] tracking-wider text-white/40 uppercase mt-1">Blockchain</div>
-              </div>
-            </div>
-
             {/* Swap Preview App Interface Image with premium hardware shell */}
-            <div className="relative w-full max-w-[1240px] mx-auto group mt-[-3rem] md:mt-[-6rem] z-10">
+            <div className="relative w-full max-w-[1240px] mx-auto group mt-4 md:mt-6 z-10">
               {/* Soft Ambient glowing backlight behind the mockup */}
               <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[70%] h-[70%] bg-lime-accent/10 rounded-full blur-[140px] pointer-events-none animate-pulse-slow" />
               <div className="absolute bottom-4 left-1/3 w-[50%] h-[50%] bg-emerald-glow/8 rounded-full blur-[120px] pointer-events-none" />
@@ -178,13 +131,11 @@ export default function Home() {
                 </div>
                 
                 {/* Image box */}
-                <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-black">
-                  <Image 
+                <div className="relative w-full rounded-xl overflow-hidden border border-white/10 bg-black">
+                  <img 
                     src="/swap-preview.png"
                     alt="Xorr Trading Dashboard Application Interface"
-                    fill
-                    className="object-cover object-top transition-transform duration-700 hover:scale-[1.01]"
-                    priority
+                    className="w-full h-auto block transition-transform duration-700 hover:scale-[1.01]"
                   />
                 </div>
               </div>
