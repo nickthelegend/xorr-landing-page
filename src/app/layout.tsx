@@ -15,8 +15,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Xorr — Obsidian & Lime Hub",
-  description: "Experience the premium high-contrast glassmorphism interface of Xorr.",
+  title: { default: 'Xorr — AI Trading on Sui (Built on Sui)', template: '%s | Xorr' },
+  description: 'Autonomous AI Agents. Intelligent Trading. Built on Sui. Build, backtest and deploy quant bots with a visual DAG editor.',
+  keywords: ['Xorr', 'AI Trading', 'Sui', 'Built on Sui', 'DEX', 'Autonomous Agents', 'DeFi'],
+  icons: {
+    icon: "/title-logo.png",
+    apple: "/title-logo.png",
+  },
 };
 
 export default function RootLayout({
