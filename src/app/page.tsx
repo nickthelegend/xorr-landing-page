@@ -5,16 +5,29 @@ import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { motion, type Variants } from "framer-motion";
+
+// Shared scroll-reveal for each paginated section.
+const reveal: Variants = {
+  hidden: { opacity: 0, y: 60 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+};
+const sectionMotion = {
+  variants: reveal,
+  initial: "hidden" as const,
+  whileInView: "show" as const,
+  viewport: { once: false, amount: 0.2 },
+};
 
 export default function Home() {
-  // State for dynamic latency simulation
+  // State for dynamic enclave attestation latency simulation
   const [latency, setLatency] = useState(1.4);
   // State for simulated console
-  const [promptInput, setPromptInput] = useState("optimize_neural_nodes --depth=9");
+  const [promptInput, setPromptInput] = useState("score_credit --address=0x68f1…3a89");
   const [terminalLogs, setTerminalLogs] = useState<string[]>([
-    "SYS // INITIALIZING COMPUTE AGENTS...",
-    "SYS // XORR v4.1 ENGINE ONLINE",
-    "SYS // LATENCY TARGET: < 1.5ms"
+    "SYS // BOOTING NITRO ENCLAVE...",
+    "SYS // XORR TEE ATTESTATION VERIFIED",
+    "SYS // SEAL KEY SERVERS ONLINE"
   ]);
   const [isProcessing, setIsProcessing] = useState(false);
   // Bento grid data visualization state (active bar indices for pulse)
@@ -45,9 +58,9 @@ export default function Home() {
     setTimeout(() => {
       setTerminalLogs(prev => [
         ...prev,
-        "ANALYZING CHANNELS...",
-        "✔ ALLOCATED 1,024 CORES",
-        `✔ OPTIMIZATION SUCCESSFUL (LATENCY: ${latency}ms)`
+        "SCORING INSIDE ENCLAVE...",
+        "✔ INPUTS SEALED — NEVER TOUCH CHAIN",
+        `✔ SIGNED SCORE RETURNED (ATTEST: ${latency}ms)`
       ]);
       setIsProcessing(false);
     }, 1200);
@@ -73,7 +86,7 @@ export default function Home() {
         <Header />
 
         {/* Hero Section */}
-        <section className="relative z-10 pt-16 pb-20">
+        <motion.section {...sectionMotion} className="relative z-10 pt-16 pb-20 snap-start min-h-screen">
           <div className="w-full max-w-7xl mx-auto flex flex-col items-center text-center">
             {/* Top Badge */}
             <div className="flex justify-center mb-8">
@@ -88,15 +101,15 @@ export default function Home() {
 
             {/* H1 Heading */}
             <h1 className="font-sans font-extrabold text-4xl sm:text-6xl md:text-7xl xl:text-[5.5rem] tracking-[-0.05em] leading-[1.05] text-[#ebebeb] max-w-5xl mb-6 mx-auto">
-              Autonomous AI Agents. <br />
+              Buy Now. <br />
               <span className="italic bg-gradient-to-r from-lime-accent via-emerald-glow to-white bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(204,255,0,0.3)]">
-                Intelligent Trading.
+                Pay Never.
               </span>
             </h1>
 
             {/* Subheadline */}
             <p className="font-sans text-white/60 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed mx-auto">
-              Build, backtest and deploy quantitative trading strategies with a visual DAG editor — Built on Sui.
+              Private consumer credit on Sui. Deposit collateral, let DeepBook yield pay your purchases off, and keep your principal — your finances stay shielded inside a TEE.
             </p>
 
             {/* Two CTAs Side-by-Side */}
@@ -110,12 +123,12 @@ export default function Home() {
                   Launch App <span className="font-sans font-normal">→</span>
                 </span>
               </Link>
-              <button className="inline-flex items-center justify-center font-sans font-semibold rounded-full px-8 py-4 border border-white/10 backdrop-blur-md bg-white/3 hover:bg-white/7 text-white text-sm transition-all duration-300">
-                View Agent Builder
-              </button>
+              <a href="#methodology" className="inline-flex items-center justify-center font-sans font-semibold rounded-full px-8 py-4 border border-white/10 backdrop-blur-md bg-white/3 hover:bg-white/7 text-white text-sm transition-all duration-300">
+                How It Works
+              </a>
             </div>
 
-            {/* Swap Preview App Interface Image with premium hardware shell */}
+            {/* App dashboard preview with premium hardware shell */}
             <div className="relative w-full max-w-[1240px] mx-auto group mt-4 md:mt-6 z-10">
               {/* Soft Ambient glowing backlight behind the mockup */}
               <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[70%] h-[70%] bg-lime-accent/10 rounded-full blur-[140px] pointer-events-none animate-pulse-slow" />
@@ -130,68 +143,68 @@ export default function Home() {
                     <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
                     <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
                   </div>
-                  <span>XORR_APP_TERMINAL // MAIN_DASHBOARD</span>
-                  <span className="text-lime-accent font-bold">SECURE CONNECTION</span>
+                  <span>XORR_APP // BUY_NOW_PAY_NEVER</span>
+                  <span className="text-lime-accent font-bold">SHIELDED SESSION</span>
                 </div>
                 
                 {/* Image box */}
                 <div className="relative w-full rounded-xl overflow-hidden border border-white/10 bg-black">
-                  <img 
+                  <img
                     src="/swap-preview.png"
-                    alt="Xorr Trading Dashboard Application Interface"
+                    alt="XORR Buy Now Pay Never dashboard — private credit line, collateral, and yield-funded repayment"
                     className="w-full h-auto block transition-transform duration-700 hover:scale-[1.01]"
                   />
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Bento Grid Features */}
-        <section id="features" className="relative z-10 py-16 border-t border-white/5">
+        <motion.section id="features" {...sectionMotion} className="relative z-10 py-16 border-t border-white/5 snap-start min-h-screen flex flex-col justify-center">
           <div className="w-full max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
               <div>
                 <span className="font-mono text-[10px] tracking-[0.25em] text-lime-accent uppercase bg-lime-accent/10 border border-lime-accent/20 px-3.5 py-1.5 rounded-full">
-                  COGNITIVE ARCHITECTURE
+                  PRIVATE BY ARCHITECTURE
                 </span>
                 <h2 className="font-sans font-bold text-3xl md:text-5xl tracking-tight text-[#ebebeb] mt-4 leading-tight">
-                  Built for explainable agentic trading
+                  Consumer credit that no one can see
                 </h2>
               </div>
               <p className="font-sans text-white/50 text-sm md:text-base max-w-xl leading-relaxed">
-                Data, signal, graph, regime, risk, and execution agents collaborate in real-time under an explainable, auditable co-pilot framework.
+                A TEE scores your credit privately, collateral earns DeepBook yield, and that yield quietly pays your purchases off — your income, debts, and spending never hit the public ledger.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               
-              {/* Consensus Engine Card (2x2) */}
+              {/* Private Credit Scoring Card (2x2) */}
               <div className="md:col-span-2 md:row-span-2 glass-panel rounded-[2.5rem] p-8 shadow-lg flex flex-col justify-between hover:border-lime-accent/40 transition-colors duration-300 group min-h-[440px]">
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <span className="font-mono text-[10px] tracking-[0.2em] text-lime-accent uppercase px-3 py-1 bg-lime-accent/10 border border-lime-accent/20 rounded-full font-bold">
-                      CONSENSUS ENGINE
+                      PRIVATE CREDIT SCORING
                     </span>
-                    <span className="font-mono text-[11px] text-white/30">MODULE_A // 2x2</span>
+                    <span className="font-mono text-[11px] text-white/30">TEE // 2x2</span>
                   </div>
                   <h3 className="font-sans font-bold text-2xl md:text-3xl text-white tracking-tight leading-snug">
-                    Six agents. One decision trail.
+                    Your score, computed in the dark.
                   </h3>
                   <p className="font-sans text-white/60 text-sm mt-3 max-w-md leading-relaxed">
-                    The system's decision loop combines specialized analytics: Data, Signal, Graph, Regime, Risk, and Execution agents vote in sequence before writing a traceable consensus receipt.
+                    An AWS Nitro enclave reads your on-chain history, scores your creditworthiness, and returns a signed result — inputs are Seal-encrypted and never leave the TEE. The score unlocks an under-collateralized line without exposing a thing.
                   </p>
                 </div>
 
-                {/* Six Agents voting visual DAG */}
+                {/* Enclave scoring pipeline visual */}
                 <div className="mt-8 p-4 bg-[#0a0a0a]/50 rounded-2xl border border-white/5 relative overflow-hidden flex flex-col gap-4">
                   <div className="flex justify-between items-center gap-2 relative z-10">
-                    {["Data", "Signal", "Graph", "Regime", "Risk", "Execution"].map((agent, i) => (
-                      <div 
-                        key={agent} 
+                    {["Connect", "Seal", "Enclave", "Score", "Attest", "Unlock"].map((agent, i) => (
+                      <div
+                        key={agent}
                         className={`flex-1 p-2 rounded-xl text-center font-mono text-[10px] border transition-all duration-300 ${
-                          activeBar === i % 6 
-                            ? "bg-lime-accent text-black border-lime-accent shadow-[0_0_15px_rgba(204,255,0,0.4)] font-bold scale-105" 
+                          activeBar === i % 6
+                            ? "bg-lime-accent text-black border-lime-accent shadow-[0_0_15px_rgba(204,255,0,0.4)] font-bold scale-105"
                             : "bg-white/3 text-white/40 border-white/5"
                         }`}
                       >
@@ -200,38 +213,38 @@ export default function Home() {
                     ))}
                   </div>
                   <div className="flex justify-between items-center bg-white/3 rounded-xl p-3 border border-white/5 relative z-10">
-                    <span className="font-mono text-[9px] text-white/40">CONSENSUS STATUS</span>
+                    <span className="font-mono text-[9px] text-white/40">ENCLAVE STATUS</span>
                     <span className="font-mono text-[10px] text-lime-accent font-bold animate-pulse">
-                      ✦ ORCHESTRATOR APPROVAL ACTIVE (SUI)
+                      ✦ ATTESTATION VERIFIED ON SUI
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Risk Gatekeeper Card (1x2) */}
+              {/* Lend & Borrow Card (1x2) */}
               <div className="md:row-span-2 glass-panel rounded-[2.5rem] p-8 shadow-lg flex flex-col justify-between hover:border-lime-accent/40 transition-colors duration-300 group min-h-[440px]">
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <span className="font-mono text-[10px] tracking-[0.2em] text-emerald-glow uppercase px-3 py-1 bg-emerald-glow/10 border border-emerald-glow/20 rounded-full font-bold">
-                      RISK GATEKEEPER
+                      LEND & BORROW
                     </span>
-                    <span className="font-mono text-[11px] text-white/30">MODULE_B</span>
+                    <span className="font-mono text-[11px] text-white/30">POOL</span>
                   </div>
                   <h3 className="font-sans font-bold text-2xl text-white tracking-tight leading-tight">
-                    Hard vetoes before exposure.
+                    A money market on Sui.
                   </h3>
                   <p className="font-sans text-white/60 text-xs mt-3 leading-relaxed">
-                    Position sizing, VaR, drawdown, liquidity, correlation, VIX, and custom crisis rules can immediately intercept and block any automated order signal.
+                    Deposit collateral into the XORR pool to open a credit line. Borrow over-collateralized today, or unlock an under-collateralized line with your private TEE score — all in Move.
                   </p>
                 </div>
 
-                {/* Live Risk Checks swatches */}
+                {/* Live pool health swatches */}
                 <div className="space-y-2.5 mt-6">
                   {[
-                    { name: "VaR Exposure Limit", status: "PASS", color: "text-emerald-glow" },
-                    { name: "Max 24h Drawdown < 5%", status: "PASS", color: "text-emerald-glow" },
-                    { name: "Sui Liquidity Check", status: "PASS", color: "text-emerald-glow" },
-                    { name: "VIX Volatility Ceil", status: "PASS", color: "text-emerald-glow" }
+                    { name: "Collateral Deposited", status: "LIVE", color: "text-emerald-glow" },
+                    { name: "Over-Collateralized Loans", status: "OPEN", color: "text-emerald-glow" },
+                    { name: "Under-Collateralized Line", status: "TEE", color: "text-emerald-glow" },
+                    { name: "Health Factor", status: "SAFE", color: "text-emerald-glow" }
                   ].map((rule, idx) => (
                     <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-white/3 border border-white/5">
                       <span className="text-[11px] font-sans text-white/80">{rule.name}</span>
@@ -241,31 +254,31 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Strategy Builder Card (1x1) */}
+              {/* Shielded Payments Card (1x1) */}
               <div className="glass-panel rounded-[2.5rem] p-8 shadow-lg flex flex-col justify-between hover:border-lime-accent/40 transition-colors duration-300 group min-h-[210px]">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">STRATEGY BUILDER</span>
+                    <span className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">SHIELDED PAYMENTS</span>
                   </div>
-                  <h4 className="font-sans font-bold text-lg text-white mt-4 leading-tight">Build with agent data</h4>
+                  <h4 className="font-sans font-bold text-lg text-white mt-4 leading-tight">Pay without an audience</h4>
                   <p className="font-sans text-white/50 text-xs leading-relaxed mt-2">
-                    Combine visual DAG blocks or Python DSL with live sentiment, regime, and institutional flow.
+                    Every purchase is Seal-encrypted — amount, merchant, and borrower stay hidden on-chain.
                   </p>
                 </div>
                 <div className="mt-4 p-2.5 rounded-lg bg-white/3 border border-white/5">
-                  <code className="text-[10px] text-lime-accent font-mono">strategy.signal(&quot;SUI&quot;)</code>
+                  <code className="text-[10px] text-lime-accent font-mono">seal.encrypt(&quot;payment&quot;)</code>
                 </div>
               </div>
 
-              {/* Chain Adapter Card (1x1) */}
+              {/* Pay-Never Yield Card (1x1) */}
               <div className="relative overflow-hidden bg-lime-accent rounded-[2.5rem] p-8 shadow-lg flex flex-col justify-between hover:scale-[1.02] transition-transform duration-300 group min-h-[210px]">
                 {/* Noise overlay */}
                 <div className="absolute inset-0 bg-noise opacity-30 pointer-events-none" />
                 
                 <div className="relative z-10">
-                  <span className="font-mono text-[9px] font-bold text-black/50 tracking-[0.2em] uppercase">CHAIN ADAPTER</span>
+                  <span className="font-mono text-[9px] font-bold text-black/50 tracking-[0.2em] uppercase">PAY-NEVER YIELD</span>
                   <h3 className="font-sans font-black text-xl text-black tracking-tight leading-tight mt-4">
-                    ONE ENGINE. MANY EXECUTION RAILS.
+                    YOUR YIELD PAYS. YOU KEEP THE PRINCIPAL.
                   </h3>
                 </div>
 
@@ -277,20 +290,20 @@ export default function Home() {
 
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Interactive Terminal Sandbox Section */}
-        <section id="terminal" className="relative z-10 py-16 border-t border-white/5">
+        <motion.section id="terminal" {...sectionMotion} className="relative z-10 py-16 border-t border-white/5 snap-start min-h-screen flex flex-col justify-center">
           <div className="w-full max-w-7xl mx-auto">
             <div className="max-w-4xl mx-auto flex flex-col items-center text-center mb-12">
               <span className="font-mono text-[10px] tracking-[0.25em] text-lime-accent uppercase bg-lime-accent/10 border border-lime-accent/20 px-3.5 py-1.5 rounded-full mb-4">
-                INTERACTIVE SANDBOX
+                ENCLAVE SANDBOX
               </span>
               <h2 className="font-sans font-bold text-3xl md:text-5xl tracking-tight text-[#ebebeb]">
-                Execute Synapse Commands
+                Run a private credit score
               </h2>
               <p className="font-sans text-white/50 text-sm md:text-base mt-3 max-w-xl">
-                Simulate high-concurrency neural compute loops. Type optimization and allocation calls directly into the sandbox terminal below.
+                Send a scoring request into the TEE. Inputs are sealed before they reach the enclave — only a signed score comes back out.
               </p>
             </div>
 
@@ -306,8 +319,8 @@ export default function Home() {
                     <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50" />
                     <div className="w-2.5 h-2.5 rounded-full bg-lime-accent" />
                   </div>
-                  <span>CONSOLE_SESSION // SECURE_PLAYGROUND</span>
-                  <span>STATUS // {latency}ms</span>
+                  <span>ENCLAVE_SESSION // SEALED_INPUTS</span>
+                  <span>ATTEST // {latency}ms</span>
                 </div>
 
                 {/* Console logs */}
@@ -320,7 +333,7 @@ export default function Home() {
                   {isProcessing && (
                     <div className="text-lime-accent flex items-center gap-1.5 animate-pulse">
                       <span className="w-2 h-2 rounded-full bg-lime-accent animate-ping" />
-                      RUNNING SYNAPSE OPTIMIZER...
+                      SCORING INSIDE ENCLAVE...
                     </div>
                   )}
                 </div>
@@ -333,7 +346,7 @@ export default function Home() {
                     value={promptInput}
                     onChange={(e) => setPromptInput(e.target.value)}
                     disabled={isProcessing}
-                    placeholder="Enter dynamic compute query..."
+                    placeholder="Enter a wallet address to score..."
                     className="flex-1 font-mono text-xs bg-transparent border-none outline-none text-white placeholder-white/20 select-text"
                   />
                   <button 
@@ -347,34 +360,34 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Contrast Methodology Section */}
-        <section id="methodology" className="relative bg-[#e5e5e5] text-black rounded-t-[4.5rem] pt-20 pb-16 mt-16 transition-all duration-500">
+        <motion.section id="methodology" {...sectionMotion} className="relative bg-[#e5e5e5] text-black rounded-t-[4.5rem] pt-20 pb-16 mt-16 transition-all duration-500 snap-start min-h-screen">
           <div className="w-full max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               
               {/* Left Side: Text and Numbered List */}
               <div className="lg:col-span-7 flex flex-col items-start text-left">
                 <span className="font-mono text-[10px] tracking-[0.3em] text-black/40 uppercase bg-black/5 px-3.5 py-1.5 rounded-full mb-6 font-bold">
-                  XORR SYSTEM / METHODOLOGY
+                  XORR / HOW IT WORKS
                 </span>
-                
+
                 <h2 className="font-sans font-bold text-4xl md:text-6xl tracking-tight text-black mb-8 leading-[0.95]">
-                  High-Contrast <br />
-                  Efficiency Matrix.
+                  Buy Now. <br />
+                  Pay Never.
                 </h2>
-                
+
                 <p className="font-sans text-black/70 text-base md:text-lg max-w-xl mb-12 leading-relaxed">
-                  By segmenting processing operations into strict visual and functional stages, the Xorr methodology isolates workload overheads and accelerates throughput.
+                  Lock collateral, let it earn, and let the yield clear your purchases. Your money works instead of being spent — and your finances stay private the whole way through.
                 </p>
 
                 {/* Numbered List in circles */}
                 <div className="space-y-6 w-full max-w-xl">
                   {[
-                    { num: "01", title: "Decentralized Compute Pools", desc: "Instantly delegate computation queries across a secure peer cluster without centralized bottleneck latency." },
-                    { num: "02", title: "Quantum Secured Handshakes", desc: "Leverage state-of-the-art encryption tokens guaranteeing bulletproof request provenance on every execution pass." },
-                    { num: "03", title: "Cognitive Agent Assemblies", desc: "Chain and compile complex LLM agent instructions, executing them locally within hardware-accelerated shells." }
+                    { num: "01", title: "Get scored privately", desc: "Connect your wallet. A TEE enclave scores your credit from on-chain history; the inputs are sealed and never touch the public ledger." },
+                    { num: "02", title: "Deposit collateral, earn yield", desc: "Supply collateral to the XORR pool. It's routed to DeepBook, where it earns the yield that powers the Pay-Never loop." },
+                    { num: "03", title: "Buy now — the yield pays it off", desc: "Make a shielded purchase against your credit line. DeepBook yield auto-repays the balance over time, and you keep your principal." }
                   ].map((item, idx) => (
                     <div key={idx} className="flex gap-5 items-start">
                       <div className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center font-mono font-bold text-sm bg-black/5 text-black shrink-0 shadow-sm">
@@ -408,19 +421,19 @@ export default function Home() {
                 <div className="absolute -bottom-4 left-4 right-4 md:-left-6 md:right-8 bg-black/60 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl flex flex-col gap-3 transition-transform duration-300 hover:translate-y-[-5px]">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="font-sans font-black text-sm text-lime-accent">ELENA ROVANOV</span>
-                      <span className="font-mono text-[8px] text-white/40 tracking-wider">SYSTEMS_DIRECTOR</span>
+                      <span className="font-sans font-black text-sm text-lime-accent">PAY-NEVER LOOP</span>
+                      <span className="font-mono text-[8px] text-white/40 tracking-wider">YIELD_FUNDED</span>
                     </div>
                     <span className="text-lime-accent text-xs">✦✦✦✦✦</span>
                   </div>
-                  
+
                   <p className="font-sans text-xs text-white/80 leading-relaxed italic">
-                    &ldquo;Migrating our latency-critical execution loops to Xorr cut node failure rates to 0% while bringing sub-millisecond dispatch metrics back to main production pipelines.&rdquo;
+                    &ldquo;Deposit $100, and the protocol fronts your purchase. DeepBook yield streams in to repay it over time — when it&rsquo;s settled, your principal comes back. You spent nothing.&rdquo;
                   </p>
 
                   <div className="flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[8px] text-white/40">
-                    <span>METRIC: UPTIME 100%</span>
-                    <span>NODE: SECURE_77</span>
+                    <span>PRINCIPAL: PRESERVED</span>
+                    <span>FINANCES: SHIELDED</span>
                   </div>
                 </div>
 
@@ -428,7 +441,7 @@ export default function Home() {
 
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Footer section */}
         <Footer />

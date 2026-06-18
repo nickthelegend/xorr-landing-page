@@ -20,6 +20,16 @@ body {
   font-family: var(--font-space-grotesk), sans-serif;
 }
 
+/* Paginated scroll — each section snaps into view as you scroll */
+html {
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* clear the sticky header */
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-snap-type: none; scroll-behavior: auto; }
+}
+
 /* Custom Grid Pattern Background */
 .bg-grid {
   background-size: 60px 60px;

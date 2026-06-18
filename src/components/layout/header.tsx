@@ -37,12 +37,14 @@ export const Header = () => {
           </Link>
 
           {/* Center Navigation */}
-          <div className="hidden md:flex flex-1 justify-center min-w-0 overflow-hidden">
-            <NavBar items={APP_NAV_ITEMS} />
-          </div>
+          {APP_NAV_ITEMS.length > 0 && (
+            <div className="hidden md:flex flex-1 justify-center min-w-0 overflow-hidden">
+              <NavBar items={APP_NAV_ITEMS} />
+            </div>
+          )}
 
           {/* Right Section - Launch App Button */}
-          <div className="hidden md:flex items-center shrink-0">
+          <div className="hidden md:flex items-center shrink-0 ml-auto">
             <Link
               href={process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001"}
               className="bg-[#CCFF00] text-black px-5 py-2.5 rounded-full text-xs font-mono font-bold tracking-wider hover:bg-[#CCFF00]/90 hover:scale-105 active:scale-95 transition-all duration-300 shadow-md shadow-[#CCFF00]/20"

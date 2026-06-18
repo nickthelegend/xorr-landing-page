@@ -29,29 +29,29 @@ const DiscordIcon = ({ className }: IconProps) => (
 const exploreLinks = [
   {
     icon: HelpCircle,
-    title: 'Decision receipts',
-    description: 'Trace every action to the data, agent votes, regime, and risk checks behind it',
-    href: '#',
-    external: true,
+    title: 'How Pay-Never works',
+    description: 'See how collateral yield repays your purchases while you keep the principal',
+    href: '#methodology',
+    external: false,
   },
   {
     icon: BookOpen,
-    title: 'Research briefings',
-    description: 'Read agent-generated market dossiers, regime notes, and strategy performance reviews',
-    href: '#',
-    external: true,
+    title: 'Private credit scoring',
+    description: 'Learn how the TEE scores your credit without your data ever touching the chain',
+    href: '#features',
+    external: false,
   },
   {
     icon: FileText,
-    title: 'System docs',
-    description: 'Explore the six-agent architecture, chain adapter interface, and risk framework',
-    href: '#',
-    external: true,
+    title: 'Lend & borrow',
+    description: 'Explore the Sui money market — over- and under-collateralized loans, in Move',
+    href: '#features',
+    external: false,
   },
   {
     icon: Users,
     title: 'Community',
-    description: 'Follow Xorr on X, Discord, and Telegram',
+    description: 'Follow XORR on X, Discord, and Telegram',
     href: '#',
     external: false,
     socialLinks: [
@@ -63,27 +63,27 @@ const exploreLinks = [
 ];
 
 const footerLinks = {
-  Modes: [
-    { name: 'Autonomous', href: '#' },
-    { name: 'Assisted', href: '#' },
-    { name: 'Solo', href: '#' },
-    { name: 'Research', href: '#' },
+  Product: [
+    { name: 'Buy Now, Pay Never', href: '#' },
+    { name: 'Private credit scoring', href: '#features' },
+    { name: 'Lend & borrow', href: '#features' },
+    { name: 'Shielded payments', href: '#features' },
   ],
-  Platform: [
-    { name: 'Six agents', href: '#' },
-    { name: 'Risk engine', href: '#' },
-    { name: 'Decision receipts', href: '#' },
-    { name: 'Strategy marketplace', href: '#' },
+  Technology: [
+    { name: 'TEE & Nitro enclave', href: '#' },
+    { name: 'Seal encryption', href: '#' },
+    { name: 'DeepBook yield', href: '#' },
+    { name: 'Built on Sui (Move)', href: '#' },
   ],
-  Builders: [
-    { name: 'Visual builder', href: '#' },
-    { name: 'Python DSL', href: '#' },
-    { name: 'Chain adapters', href: '#' },
-    { name: 'Marketplace publishing', href: '#' },
+  Developers: [
+    { name: 'Launch app', href: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001' },
+    { name: '@mysten/dapp-kit', href: '#' },
+    { name: 'Move contracts', href: '#' },
+    { name: 'Documentation', href: '#' },
   ],
   'Need help?': [
     { name: 'Documentation', href: '#' },
-    { name: 'Human oversight', href: '#' },
+    { name: 'Contact', href: '#' },
   ],
 };
 
@@ -99,7 +99,7 @@ export function Footer() {
       {/* Explore Section */}
       <div className="relative z-10 max-w-7xl mx-auto py-16">
         <h2 className="text-4xl md:text-5xl font-light text-foreground mb-12 text-[#ebebeb]">
-          Explore the <span className="font-semibold text-lime-accent">Xorr agent stack</span>
+          Explore <span className="font-semibold text-lime-accent">private consumer finance</span>
         </h2>
 
         <div className="space-y-0">
@@ -118,7 +118,7 @@ export function Footer() {
                   <p className="text-white/60 text-sm md:text-base max-w-xl">
                     {link.socialLinks ? (
                       <>
-                        Follow Xorr on{' '}
+                        Follow XORR on{' '}
                         {link.socialLinks.map((social, idx) => (
                           <span key={social.name}>
                             <span className="text-white hover:text-lime-accent hover:underline transition-colors">
@@ -201,8 +201,8 @@ export function Footer() {
         <div className="border-t border-white/5">
           <div className="max-w-7xl mx-auto py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2 text-sm text-white/40 font-mono">
-              <Image src="/logo.png" alt="Xorr" width={20} height={20} />
-              <span>&copy; {new Date().getFullYear()} - Xorr (Built on Sui)</span>
+              <Image src="/logo.png" alt="XORR" width={20} height={20} />
+              <span>&copy; {new Date().getFullYear()} - XORR (Built on Sui)</span>
             </div>
             <div className="flex items-center gap-6 font-sans">
               <Link
