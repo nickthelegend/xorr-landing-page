@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   description: 'Private consumer credit on Sui. Deposit collateral, let DeepBook yield pay your purchases off, keep your principal — finances shielded inside a TEE.',
   keywords: ['XORR', 'BNPL', 'Buy Now Pay Never', 'Sui', 'DeFi', 'Private Payments', 'TEE', 'DeepBook'],
   icons: {
-    icon: "/title-logo.png",
-    apple: "/title-logo.png",
+    icon: "/xorr-logo.png",
+    apple: "/xorr-logo.png",
   },
 };
 
