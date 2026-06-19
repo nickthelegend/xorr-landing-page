@@ -76,7 +76,7 @@ const footerLinks = {
     { name: 'Built on Sui (Move)', href: '#' },
   ],
   Developers: [
-    { name: 'Launch app', href: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001' },
+    { name: 'Launch app', href: process.env.NEXT_PUBLIC_APP_URL || 'https://app.xorr.finance' },
     { name: '@mysten/dapp-kit', href: '#' },
     { name: 'Move contracts', href: '#' },
     { name: 'Documentation', href: '#' },
